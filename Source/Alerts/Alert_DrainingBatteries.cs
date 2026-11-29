@@ -41,7 +41,7 @@ namespace Power_Alerts.Alerts
                 if (cegr < 0)
                 {
                     float timeLeft = (cse / cegr / -60f);
-                    if (timeLeft <= Power_Alerts.drainingBatteriesThresholdSeconds)
+                    if (timeLeft <= Power_Alerts.Settings.drainingBatteriesThresholdSeconds)
                     {
                         return BatteryState.Draining;
                     }
@@ -88,7 +88,7 @@ namespace Power_Alerts.Alerts
                 FirstTick = Find.TickManager.TicksGame;
             }
 
-            if (!Power_Alerts.drainingBatteriesEnabled)
+            if (!Power_Alerts.Settings.drainingBatteriesEnabled)
             {
                 return false;
             }

@@ -16,7 +16,7 @@ namespace Power_Alerts.Alerts
         
         private bool IsFuelLow(CompRefuelable cr)
         {
-            return cr != null && (cr.Props.fuelConsumptionRate > 0.0f && (!cr.HasFuel || (cr.Fuel / cr.Props.fuelConsumptionRate * 1000f) <= Power_Alerts.lowFuelGeneratorThresholdSeconds));
+            return cr != null && (cr.Props.fuelConsumptionRate > 0.0f && (!cr.HasFuel || (cr.Fuel / cr.Props.fuelConsumptionRate * 1000f) <= Power_Alerts.Settings.lowFuelGeneratorThresholdSeconds));
         }
 
         public Alert_GeneratorFuelLow()
@@ -45,7 +45,7 @@ namespace Power_Alerts.Alerts
 
         public override AlertReport GetReport()
         {
-            if (!Power_Alerts.lowFuelGeneratorEnabled)
+            if (!Power_Alerts.Settings.lowFuelGeneratorEnabled)
             {
                 return false;
             }

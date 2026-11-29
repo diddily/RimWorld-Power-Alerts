@@ -37,7 +37,7 @@ namespace Power_Alerts.Alerts
 
         public override AlertReport GetReport()
         {
-            if (!Power_Alerts.shortCircuitRiskEnabled)
+            if (!Power_Alerts.Settings.shortCircuitRiskEnabled)
             {
                 return false;
             }

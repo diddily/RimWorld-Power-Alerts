@@ -17,7 +17,7 @@ namespace Power_Alerts.Alerts
         private static FieldInfo waterDoubleUsedField = AccessTools.Field(typeof(CompPowerPlantWater), "waterDoubleUsed");
         private bool IsObstructedGenerator(CompPowerTrader pct)
         {
-            if (Power_Alerts.obstructedSolarEnabled)
+            if (Power_Alerts.Settings.obstructedSolarEnabled)
             {
                 CompPowerPlantSolar solar = pct as CompPowerPlantSolar;
                 if (solar != null)
@@ -33,7 +33,7 @@ namespace Power_Alerts.Alerts
                 }
             }
 
-            if (Power_Alerts.obstructedWindEnabled)
+            if (Power_Alerts.Settings.obstructedWindEnabled)
             {
                 CompPowerPlantWind wind = pct as CompPowerPlantWind;
                 if (wind != null)
@@ -42,7 +42,7 @@ namespace Power_Alerts.Alerts
                 }
             }
 
-            if (Power_Alerts.obstructedWaterEnabled)
+            if (Power_Alerts.Settings.obstructedWaterEnabled)
             {
                 CompPowerPlantWater water = pct as CompPowerPlantWater;
                 if (water != null)
@@ -76,7 +76,7 @@ namespace Power_Alerts.Alerts
         
         public override AlertReport GetReport()
         {
-            if (!Power_Alerts.obstructedSolarEnabled && !Power_Alerts.obstructedWindEnabled && !Power_Alerts.obstructedWaterEnabled)
+            if (!Power_Alerts.Settings.obstructedSolarEnabled && !Power_Alerts.Settings.obstructedWindEnabled && !Power_Alerts.Settings.obstructedWaterEnabled)
             {
                 return false;
             }

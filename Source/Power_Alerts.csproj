@@ -1,127 +1,76 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{D7D21B4A-1DA7-41D8-B202-C58CA8FA62AA}</ProjectGuid>
+    <TargetFramework>net48</TargetFramework>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Power_Alerts</RootNamespace>
     <AssemblyName>Power_Alerts</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Configurations>Debug;Release;Debug -quicktest;Release -quicktest</Configurations>
+    <Prefer32Bit>false</Prefer32Bit>
+    <RunPostBuildEvent>Always</RunPostBuildEvent>
+    <StartAction>Program</StartAction>
+    <StartProgram>$(SolutionDir)..\..\RimWorldWin64.exe</StartProgram>
   </PropertyGroup>
+
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>..\v1.6\Assemblies\</OutputPath>
-    <DefineConstants>
-    </DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
+    <OutputPath>..\v1.7\Assemblies\</OutputPath>
   </PropertyGroup>
+
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>none</DebugType>
     <Optimize>true</Optimize>
-    <OutputPath>..\..\PowerAlerts - Release\v1.6\Assemblies\</OutputPath>
-    <DefineConstants>
-    </DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
+    <OutputPath>..\..\PowerAlerts - Release\v1.7\Assemblies\</OutputPath>
   </PropertyGroup>
-  <PropertyGroup>
-    <RunPostBuildEvent>Always</RunPostBuildEvent>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug -quicktest|AnyCPU' ">
+    <StartArguments>-quicktest</StartArguments>
+    <OutputPath>..\v1.7\Assemblies\</OutputPath>
   </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release -quicktest|AnyCPU' ">
+    <StartArguments>-quicktest</StartArguments>
+    <OutputPath>..\v1.7\Assemblies\</OutputPath>
+  </PropertyGroup>
+
   <ItemGroup>
     <Reference Include="0Harmony">
-      <HintPath>..\..\v1.6\0Harmony.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>..\..\v1.7\0Harmony.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\..\v1.6\Assembly-CSharp.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>..\..\v1.7\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="HugsLib">
-      <HintPath>..\..\v1.6\HugsLib.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <None Include="..\About\About-Debug.xml">
-      <Link>About\About-Debug.xml</Link>
-    </None>
-    <None Include="..\About\About-Release.xml">
-      <Link>About\About-Release.xml</Link>
-    </None>
-    <None Include="..\About\About.xml">
-      <Link>About\About.xml</Link>
-    </None>
-    <None Include="..\About\Preview.png">
-      <Link>About\Preview.png</Link>
-    </None>
-    <None Include="..\Defs\**" />
-    <None Include="..\Languages\English\Keyed\Power_Alerts_keys.xml">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="..\Patches\**" />
     <Reference Include="UnityEngine">
       <HintPath>..\..\v1.6\UnityEngine.dll</HintPath>
-      <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>..\..\v1.6\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>..\..\v1.7\UnityStubs.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>
+
   <ItemGroup>
-    <Compile Include="Alerts\Alert_ObstructedGenerator.cs" />
-    <Compile Include="Alerts\Alert_GeneratorWastingFuel.cs" />
-    <Compile Include="Alerts\Alert_ShortCircuitRisk.cs" />
-    <Compile Include="Alerts\Alert_DrainingBatteries.cs" />
-    <Compile Include="Alerts\Alert_GeneratorFuelLow.cs" />
-    <Compile Include="Alerts\Alert_GeneratorDisconnected.cs" />
-    <Compile Include="Power_Alerts.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
+    <None Include="..\About\About-Debug.xml" Link="About\About-Debug.xml" />
+    <None Include="..\About\About-Release.xml" Link="About\About-Release.xml" />
+    <None Include="..\About\About.xml" Link="About\About.xml" />
+    <None Include="..\About\Preview.png" Link="About\Preview.png" />
+    <None Include="..\Defs\**" />
+    <None Include="..\Languages\English\Keyed\Power_Alerts_keys.xml" />
+    <None Include="..\Patches\**" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
-  </PropertyGroup>
-  <PropertyGroup>
-    <StartAction>Program</StartAction>
-    <StartProgram>$(SolutionDir)..\..\RimWorldWin64.exe</StartProgram>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug -quicktest|AnyCPU' ">
-    <StartArguments>-quicktest</StartArguments>
-    <Prefer32Bit>false</Prefer32Bit>
-    <OutputPath>..\v1.6\Assemblies\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release -quicktest|AnyCPU' ">
-    <StartArguments>-quicktest</StartArguments>
-    <Prefer32Bit>false</Prefer32Bit>
-    <OutputPath>..\v1.6\Assemblies\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup>
-    <PostBuildEvent>echo F|xcopy "$(ProjectDir)..\About\About-$(ConfigurationName).xml" "$(TargetDir)..\..\About\About.xml" /C /Y /K /Q /D
-echo F|xcopy "$(ProjectDir)..\LoadFolders.xml" "$(TargetDir)..\..\LoadFolders.xml" /C /Y /K /Q /D
-IF /I "$(ConfigurationName)" == "Release"; echo F|xcopy "$(ProjectDir)..\About\Preview.png" "$(TargetDir)..\..\About\Preview.png" /S /C /Y /K /Q /D
-IF /I "$(ConfigurationName)" == "Release"; IF EXIST "$(ProjectDir)..\Assemblies"; xcopy "$(ProjectDir)..\Assemblies" "$(TargetDir)..\..\Assemblies" /S /C /Y /K /I /Q /D
-IF /I "$(ConfigurationName)" == "Release"; IF EXIST "$(ProjectDir)..\v1.6"; xcopy "$(ProjectDir)..\v1.6" "$(TargetDir)..\..\v1.6" /S /C /Y /K /I /Q /D
-IF /I "$(ConfigurationName)" == "Release"; IF EXIST "$(ProjectDir)..\Defs"; xcopy "$(ProjectDir)..\Defs" "$(TargetDir)..\..\Defs" /S /C /Y /K  /I /Q /D
-IF /I "$(ConfigurationName)" == "Release"; IF EXIST "$(ProjectDir)..\Patches"; xcopy "$(ProjectDir)..\Patches" "$(TargetDir)..\..\Patches" /S /C /Y /K  /I /Q /D
-IF /I "$(ConfigurationName)" == "Release"; IF EXIST "$(ProjectDir)..\Languages"; xcopy "$(ProjectDir)..\Languages" "$(TargetDir)..\..\Languages" /S /C /Y /K  /I /Q /D
-IF /I "$(ConfigurationName)" == "Release"; IF EXIST "$(ProjectDir)..\Sounds";  xcopy "$(ProjectDir)..\Sounds" "$(TargetDir)..\..\Sounds" /S /C /Y /K  /I /Q /D
-IF /I "$(ConfigurationName)" == "Release"; IF EXIST "$(ProjectDir)..\Textures";  xcopy "$(ProjectDir)..\Textures" "$(TargetDir)..\..\Textures" /S /C /Y /K /I /Q /D
-IF /I "$(ConfigurationName)" == "Release"; IF EXIST "$(ProjectDir)..\LICENSE"; copy "$(ProjectDir)..\LICENSE" "$(TargetDir)..\..\LICENSE" /Y</PostBuildEvent>
-  </PropertyGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="echo F|xcopy &quot;$(ProjectDir)..\About\About-$(ConfigurationName).xml&quot; &quot;$(TargetDir)..\..\About\About.xml&quot; /C /Y /K /Q /D&#xD;&#xA;echo F|xcopy &quot;$(ProjectDir)..\LoadFolders.xml&quot; &quot;$(TargetDir)..\..\LoadFolders.xml&quot; /C /Y /K /Q /D&#xD;&#xA;IF /I &quot;$(ConfigurationName)&quot; == &quot;Release&quot; echo F|xcopy &quot;$(ProjectDir)..\About\Preview.png&quot; &quot;$(TargetDir)..\..\About\Preview.png&quot; /S /C /Y /K /Q /D&#xD;&#xA;IF /I &quot;$(ConfigurationName)&quot; == &quot;Release&quot; IF EXIST &quot;$(ProjectDir)..\Assemblies&quot; xcopy &quot;$(ProjectDir)..\Assemblies&quot; &quot;$(TargetDir)..\..\Assemblies&quot; /S /C /Y /K /I /Q /D&#xD;&#xA;IF /I &quot;$(ConfigurationName)&quot; == &quot;Release&quot; IF EXIST &quot;$(ProjectDir)..\v1.7&quot; xcopy &quot;$(ProjectDir)..\v1.7&quot; &quot;$(TargetDir)..\..\v1.7&quot; /S /C /Y /K /I /Q /D&#xD;&#xA;IF /I &quot;$(ConfigurationName)&quot; == &quot;Release&quot; IF EXIST &quot;$(ProjectDir)..\Defs&quot; xcopy &quot;$(ProjectDir)..\Defs&quot; &quot;$(TargetDir)..\..\Defs&quot; /S /C /Y /K  /I /Q /D&#xD;&#xA;IF /I &quot;$(ConfigurationName)&quot; == &quot;Release&quot; IF EXIST &quot;$(ProjectDir)..\Patches&quot; xcopy &quot;$(ProjectDir)..\Patches&quot; &quot;$(TargetDir)..\..\Patches&quot; /S /C /Y /K  /I /Q /D&#xD;&#xA;IF /I &quot;$(ConfigurationName)&quot; == &quot;Release&quot; IF EXIST &quot;$(ProjectDir)..\Languages&quot; xcopy &quot;$(ProjectDir)..\Languages&quot; &quot;$(TargetDir)..\..\Languages&quot; /S /C /Y /K  /I /Q /D&#xD;&#xA;IF /I &quot;$(ConfigurationName)&quot; == &quot;Release&quot; IF EXIST &quot;$(ProjectDir)..\Sounds&quot; xcopy &quot;$(ProjectDir)..\Sounds&quot; &quot;$(TargetDir)..\..\Sounds&quot; /S /C /Y /K  /I /Q /D&#xD;&#xA;IF /I &quot;$(ConfigurationName)&quot; == &quot;Release&quot; IF EXIST &quot;$(ProjectDir)..\Textures&quot; xcopy &quot;$(ProjectDir)..\Textures&quot; &quot;$(TargetDir)..\..\Textures&quot; /S /C /Y /K  /I /Q /D&#xD;&#xA;IF /I &quot;$(ConfigurationName)&quot; == &quot;Release&quot; IF EXIST &quot;$(ProjectDir)..\LICENSE&quot; copy &quot;$(ProjectDir)..\LICENSE&quot; &quot;$(TargetDir)..\..\LICENSE&quot; /Y" />
+  </Target>
+
 </Project>

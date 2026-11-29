@@ -35,7 +35,7 @@ namespace Power_Alerts.Alerts
 
         public override AlertReport GetReport()
         {
-            if (!Power_Alerts.disconnectedGeneratorEnabled)
+            if (!Power_Alerts.Settings.disconnectedGeneratorEnabled)
             {
                 return false;
             }

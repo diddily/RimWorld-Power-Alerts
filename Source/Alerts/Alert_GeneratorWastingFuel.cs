@@ -142,7 +142,7 @@ namespace Power_Alerts.Alerts
 
         public override AlertReport GetReport()
         {
-            if (!Power_Alerts.wastingFuelGeneratorEnabled)
+            if (!Power_Alerts.Settings.wastingFuelGeneratorEnabled)
             {
                 return false;
             }
